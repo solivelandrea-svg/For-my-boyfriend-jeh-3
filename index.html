@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy Boyfriend's Day</title>
+  <style>
+    :root{
+      --accent:#ff6b9a;
+      --muted:#5b3d4b;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%;font-family:'Poppins', sans-serif;color:var(--muted);overflow-x:hidden;}
+
+    body{
+      /* Background with image + gradient overlay */
+      background: linear-gradient(rgba(255,240,246,0.8), rgba(255,214,235,0.9)),
+                  url("bg.jpeg") no-repeat center center fixed;
+      background-size: cover;
+      animation: bgFade 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes bgFade {
+      0%{filter:brightness(0.9);}
+      100%{filter:brightness(1.1);}
+    }
+
+    h1{
+      text-align:center;
+      margin-top:20px;
+      color:var(--accent);
+      font-size:2.2rem;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%,100%{transform:translateY(0);}
+      50%{transform:translateY(-10px);}
+    }
+
+    .container{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:80vh;}
+
+    .password-box{
+      background:white;padding:20px;border-radius:20px;
+      box-shadow:0 6px 20px rgba(0,0,0,0.15);text-align:center;
+      animation: fadeIn 2s ease;
+    }
+    input[type=password]{
+      padding:10px;border:2px solid var(--accent);border-radius:10px;outline:none;margin-right:10px;
+    }
+    button{
+      padding:10px 20px;border:none;border-radius:10px;background:var(--accent);
+      color:white;cursor:pointer;font-weight:bold;transition:0.3s;
+    }
+    button:hover{background:#ff497f;transform:scale(1.05);}
+
+    .hidden{display:none;}
+    .sections{margin-top:30px;display:flex;gap:20px;justify-content:center;animation: fadeIn 2s ease;}
+    .section-btn{
+      background:white;color:var(--accent);border:2px solid var(--accent);
+      transition:0.3s;animation: popIn 1s ease;
+    }
+    .section-btn:hover{background:var(--accent);color:white;transform:scale(1.1);}
+
+    .content-section{
+      display:none;margin:20px auto;max-width:600px;text-align:center;background:white;
+      padding:20px;border-radius:20px;box-shadow:0 6px 20px rgba(0,0,0,0.1);
+    }
+    .content-section.active{display:block;animation:fadeIn 0.7s ease-in-out;}
+
+    @keyframes fadeIn{from{opacity:0;transform:translateY(15px);}to{opacity:1;transform:translateY(0);}}
+    @keyframes popIn{0%{transform:scale(0.5);opacity:0;}100%{transform:scale(1);opacity:1;}}
+
+    /* Floating hearts & sparkles */
+    .heart{position:absolute;color:#ff6b9a;font-size:20px;animation:float 5s infinite ease-in;}
+    @keyframes float{0%{transform:translateY(0) scale(1);}100%{transform:translateY(-600px) scale(1.5);opacity:0;}}
+    .sparkle{position:absolute;color:#ffd1e8;font-size:15px;animation:twinkle 4s infinite ease-in;}
+    @keyframes twinkle{0%{opacity:0;}50%{opacity:1;}100%{opacity:0;}}
+  </style>
+</head>
+<body>
+  <h1>Happy Boyfriend's Day</h1>
+
+  <div class="container">
+    <div class="password-box" id="login">
+      <p>Enter the secret password, Our Monthsary</p>
+      <input type="password" id="password" placeholder="Enter password...">
+      <button onclick="checkPassword()">Unlock</button>
+    </div>
+
+    <div id="mainContent" class="hidden">
+      <div class="sections">
+        <button class="section-btn" onclick="showSection('letter')">💌 Letter</button>
+        <button class="section-btn" onclick="showSection('music')">🎶 Music</button>
+        <button class="section-btn" onclick="showSection('gallery')">📸 Gallery</button>
+      </div>
+
+      <div id="letter" class="content-section">
+        <h2>My Love Letter 💌</h2>
+        <p>My Love,
+
+Happy Boyfriend's Day to u! Today is just another reminder of how blessed i am to have u. Thanks for being my safe place, best friend, and greatest blessing. honesty, i don't know what i  would do without ur love, patience, and encouragement. u make me feel so special in ways that i simply can't even try to describe. Every time we laugh, every time we make a little memory and every single little moment, those are what i treasure most in my heart. I'm so grateful u're mine. I don't say it enough, but u are truly loved by me for all u do. Thank u for loving me not for who i am, but in my flaws, for getting me when i don't even get myself, and for never letting me forget that I'm never, ever alone. I love you more than words will ever be able to say, and I would always choose you, today, tomorrow, and every tomorrow </p>
+      </div>
+
+      <div id="music" class="content-section">
+        <h2>Our Song 🎶</h2>
+        <p>“I Bet on Losing Dogs” is our theme song because it feels like us. Even if things aren’t perfect or if we sometimes struggle, at the end of the day we still have each other and that’s what matters most. It’s not about winning all the time or being flawless, it’s about finding comfort, love, and strength in one another no matter what..</p>
+        <audio controls autoplay>
+          <source src="losingdogs.mp3" type="audio/mpeg">
+          Your browser does not support the audio element.
+        </audio>
+      </div>
+
+      <div id="gallery" class="content-section">
+        <h2>Our Gallery 📸</h2>
+        <p>1st Photobooth</p>
+        <img src="photobooth.jpeg" alt="cute cat" style="width:150px;margin:10px;border-radius:10px;">
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function checkPassword(){
+      const pass=document.getElementById('password').value;
+      if(pass==="061025"){
+        document.getElementById('login').style.display='none';
+        document.getElementById('mainContent').classList.remove('hidden');
+        startHearts();
+        startSparkles();
+      } else {
+        alert('Wrong password!');
+      }
+    }
+
+    function showSection(id){
+      document.querySelectorAll('.content-section').forEach(sec=>sec.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    function startHearts(){
+      setInterval(()=>{
+        const heart=document.createElement('div');
+        heart.className='heart';
+        heart.innerHTML='❤';
+        heart.style.left=Math.random()*100+'vw';
+        heart.style.top='100vh';
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),5000);
+      },500);
+    }
+
+    function startSparkles(){
+      setInterval(()=>{
+        const sparkle=document.createElement('div');
+        sparkle.className='sparkle';
+        sparkle.innerHTML='✦';
+        sparkle.style.left=Math.random()*100+'vw';
+        sparkle.style.top=Math.random()*100+'vh';
+        document.body.appendChild(sparkle);
+        setTimeout(()=>sparkle.remove(),4000);
+      },800);
+    }
+  </script>
+</body>
+</html>
